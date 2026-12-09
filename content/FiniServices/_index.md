@@ -17,6 +17,9 @@ cover.hidden = true
 ## FINI Consulting
 
 - [Technology Consulting](Consulting/)
+- [Datadog Consulting](DatadogConsulting/)
+- [Release Engineering](ReleaseEngineering/)
+- [AI Consulting](AIConsulting/)
 - [Database Analysis](DatabaseAnalysis/)
 - [Systems Analysis](SystemsAnalysis/)
 - [Systems Administration](SystemAdministration/)
