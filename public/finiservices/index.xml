@@ -6,8 +6,15 @@
     <description>Recent content in FINI Services on FINI.net Consultants</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 03:35:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 03:38:00 +0000</lastBuildDate>
     <atom:link href="/finiservices/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI Consulting</title>
+      <link>/finiservices/aiconsulting/</link>
+      <pubDate>Wed, 09 Dec 2026 03:38:00 +0000</pubDate>
+      <guid>/finiservices/aiconsulting/</guid>
+      <description>Adopt AI where it pays — with guardrails proven in production and documented in public.</description>
+    </item>
     <item>
       <title>Release Engineering</title>
       <link>/finiservices/releaseengineering/</link>
