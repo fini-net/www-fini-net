@@ -1,0 +1,56 @@
++++
+title = 'Datadog Consulting'
+date = 2026-12-09T03:25:00+00:00
+draft = false
+description = 'Tame runaway Datadog expenses with observability cost management proven at scale.'
+cover.hidden = true
+#tags = []
++++
+
+## Datadog Consulting
+
+Datadog is a fantastic observability platform with pricing to match —
+and because it's usage-based, your bill can grow independently of your
+infrastructure. Custom metrics multiply quietly, logs get ingested by
+the gigabyte, and APM spans pile up across every service you run. If
+your Datadog spend is growing faster than your server fleet, that's not
+just overhead — it's a fire burning cash every single month.
+
+The good news: that fire is put out with engineering discipline, not
+budget cuts to your visibility. FINI can help.
+
+## Proven at Tubi
+
+We don't theorize about this. At [Tubi](https://tubitv.com), we led the
+Observability Team and kept our Datadog expenses in line with organic
+server growth — spend that tracked the fleet, instead of ballooning on
+its own. That meant instrumenting deliberately, pruning what nobody
+read, and building cost awareness into how every team shipped telemetry.
+
+That in-depth experience is directly applicable to your runaway Datadog
+expenses. We've been in the trenches of a high-scale streaming platform,
+fought the cost battles, and came out with visibility intact and the
+budget under control.
+
+## What We Offer
+
+- **Datadog Cost Optimization:** Usage audits that find the custom
+  metrics, log ingestion, and APM spans driving your bill. Right-size
+  what you ingest, prune what nobody uses, and build tag hygiene so
+  costs stay attributable and accountable.
+- **OpenTelemetry (OTel):** Vendor-neutral instrumentation through
+  OTel, so your telemetry pipeline is future-proofed instead of
+  locked in. Standardized tracing and metrics reduce pipeline sprawl
+  and the per-host costs that come with it.
+- **PII Filtering:** Scrub sensitive data before it ever hits your
+  telemetry pipeline. This keeps you compliant and keeps your bill
+  leaner, because data you shouldn't store is data you shouldn't pay
+  to ingest either.
+- **Service Catalog:** Organize your services and metadata so your
+  observability stays navigable as you scale. A well-maintained service
+  catalog turns Datadog from a wall of dashboards into a map you can
+  actually read.
+
+## How can you start?
+
+Please fill out the {{< fini-newclient-form >}} to begin the process.
