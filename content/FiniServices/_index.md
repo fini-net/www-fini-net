@@ -18,6 +18,7 @@ cover.hidden = true
 
 - [Technology Consulting](Consulting/)
 - [Datadog Consulting](DatadogConsulting/)
+- [Release Engineering](ReleaseEngineering/)
 - [Database Analysis](DatabaseAnalysis/)
 - [Systems Analysis](SystemsAnalysis/)
 - [Systems Administration](SystemAdministration/)
