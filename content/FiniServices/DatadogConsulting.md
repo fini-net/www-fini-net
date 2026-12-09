@@ -50,6 +50,15 @@ budget under control.
   observability stays navigable as you scale. A well-maintained service
   catalog turns Datadog from a wall of dashboards into a map you can
   actually read.
+- **Usage Projection:** Forecast your Datadog spend from real usage
+  trends, so next year's budget is a plan instead of a surprise. Usage
+  data you can defend is also exactly what you want in your pocket
+  before renewal talks.
+- **Contract Negotiation:** Datadog contracts are more negotiable than
+  they look — commit levels, discounts, and renewal ramps all move. We
+  help you negotiate from your actual usage data instead of hope, so
+  you commit to what you need rather than over-buying to reach a
+  discount tier.
 
 ## How can you start?
 
