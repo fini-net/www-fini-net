@@ -22,15 +22,34 @@ budget cuts to your visibility. FINI can help.
 ## Proven at Tubi
 
 We don't theorize about this. At [Tubi](https://tubitv.com), we led the
-Observability Team and kept our Datadog expenses in line with organic
-server growth — spend that tracked the fleet, instead of ballooning on
-its own. That meant instrumenting deliberately, pruning what nobody
-read, and building cost awareness into how every team shipped telemetry.
+Observability Team — the same team that kept our Datadog expenses in
+line with organic server growth, spend that tracked the fleet instead
+of ballooning on its own.
 
-That in-depth experience is directly applicable to your runaway Datadog
-expenses. We've been in the trenches of a high-scale streaming platform,
-fought the cost battles, and came out with visibility intact and the
-budget under control.
+### Keeping Expenses in Line with Growth
+
+That meant instrumenting deliberately, pruning what nobody read, and
+building cost awareness into how every team shipped telemetry. We
+fought the cost battles in the trenches of a high-scale streaming
+platform and came out with visibility intact and the budget under
+control.
+
+### Super Bowl 2025 at 15.5 Million Concurrent Viewers
+
+Cost discipline matters most when the stakes are highest. For Tubi's
+historic free Super Bowl 2025 stream — peaking at 15.5 million
+concurrent viewers — we coordinated with Datadog to keep observability
+and reliability solid at unprecedented scale. The CDN vendors' native
+metrics arrived in 5-10 minutes, far too slow for a live tentpole
+event, so we streamed CDN logs from Akamai and CloudFront into Datadog
+to produce the metrics we needed in 1-2 minutes instead. The
+discipline held even there: those logs had zero retention once the
+metrics were calculated, because storing them would have been pure
+waste.
+
+That in-depth experience — everyday cost control and
+once-in-a-lifetime scale alike — is directly applicable to your
+runaway Datadog expenses.
 
 ## What We Offer
 
