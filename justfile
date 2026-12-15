@@ -7,6 +7,8 @@ import? '.just/copilot.just'
 import? '.just/claude.just'
 import? '.just/shellcheck.just'
 import? '.just/hugo.just'
+import? '.just/compliance.just'
+import? '.just/hooks.just'
 
 # "list" is already used in the parent (default with no args)
 [group('Local')]
@@ -88,3 +90,25 @@ twiki2hugo:
         echo "$src_file into $dest_file"
         pandoc -f twiki -t commonmark "$src_file" > "$dest_file"
     done
+
+# regenerate static/logo/fini_logo.svg from the editable source (text to paths)
+[group('Logo')]
+logo-svg:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    src="static/logo/fini_logo-editable.svg"
+    dest="static/logo/fini_logo.svg"
+    inkscape "$src" --export-text-to-path --export-plain-svg --export-filename="$dest"
+    xmllint --noout "$dest"
+    echo "{{GREEN}}Regenerated $dest from $src{{NORMAL}}"
+
+# export static/logo/fini_logo.svg to a 500x500 PNG (aspect kept, transparent padding)
+[group('Logo')]
+logo-png:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    src="static/logo/fini_logo.svg"
+    dest="static/logo/fini_logo.png"
+    rsvg-convert --width 500 --height 500 --keep-aspect-ratio "$src" \
+        | magick - -background none -gravity center -extent 500x500 "$dest"
+    echo "{{GREEN}}Exported $dest ($(magick identify -format '%wx%h' "$dest")){{NORMAL}}"
