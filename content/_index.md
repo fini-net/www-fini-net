@@ -1,6 +1,6 @@
 +++
 title = 'FINI.net'
-heroCaption = 'Flamingo Internet Navigators'
+heroCaption = 'Effective Consultants'
 heroLead = 'Technology consulting services from folks who have been keeping servers running since the dial-up days.'
 heroImage = 'img/servers-2010.jpg'
 

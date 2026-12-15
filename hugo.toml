@@ -23,7 +23,7 @@ category = "categories"
 
 [params]
 schema.publisherType = "Person"
-description = "Flamingo Internet Navigators: technology consulting services"
+description = "FINI: technology consulting services"
 keywords = ["Flamingo Internet Navigators", "Consulting", "FINI"]
 mainSections = ["edgereports"]
 
@@ -38,7 +38,7 @@ disableTextInHeader = false
 
 [params.author]
 name = "Christopher Hicks"
-headline = "Flamingo Internet Navigators"
+headline = "FINI"
 links = [
   { github = "https://github.com/fini-net" },
   { linkedin = "https://www.linkedin.com/company/flamingo-internet-navigators/" },
