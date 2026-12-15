@@ -26,7 +26,7 @@ keywords = ["Flamingo Internet Navigators", "Consulting", "FINI"]
 
 [params.assets]
 # favicon = ""
-theme_color = "#a903fc"
+theme_color = "#3737c8"
 
 [params.profileMode]
 enabled = true

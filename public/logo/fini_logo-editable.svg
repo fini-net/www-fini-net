@@ -1,7 +1,10 @@
-<!-- Editable source for fini_logo.svg. Text needs the Futura font installed.
-     To regenerate fini_logo.svg, export this file with Inkscape using the
-     export-text-to-path and export-plain-svg options. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="200" height="190">
+<!-- FINI logo. fini_logo-editable.svg is the hand-editable source; its text
+     only renders with the Futura font installed. fini_logo.svg is generated
+     from it by `just logo-svg` (Inkscape text-to-path + plain SVG export) and
+     must not be edited by hand. Inkscape copies this comment into both files;
+     README.md next to them has the details. -->
+<svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" width="200" height="190">
+  <title>FINI.net</title>
   <rect x="0" y="0" width="200" height="110" fill="#3737c8"/>
   <rect x="0" y="110" width="200" height="80" fill="#eeffaa"/>
   <text x="100" y="96" text-anchor="middle" font-family="Futura" font-weight="800" font-stretch="condensed" font-size="104" fill="#eeffaa" letter-spacing="2">FINI</text>
