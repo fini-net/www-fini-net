@@ -5,6 +5,12 @@ draft = false
 description = 'FINI can help you make better use of technology.'
 cover.hidden = true
 #tags = []
+
+[cascade]
+showDate = false
+showAuthor = false
+showWordCount = false
+showReadingTime = false
 +++
 
 ## FINI Hosting
