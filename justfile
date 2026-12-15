@@ -98,6 +98,29 @@ logo-svg:
     set -euo pipefail
     src="static/logo/fini_logo-editable.svg"
     dest="static/logo/fini_logo.svg"
+    hint="try: brew install inkscape (macOS)"
+    hint+=" or apt install inkscape libxml2-utils (Debian/Ubuntu)"
+    for tool in inkscape xmllint; do
+        if ! command -v "$tool" >/dev/null 2>&1; then
+            echo "{{RED}}logo-svg needs '$tool' but cannot find it in PATH ($hint){{NORMAL}}"
+            exit 1
+        fi
+    done
+    if [[ ! -f "$src" ]]; then
+        echo "{{RED}}logo-svg needs $src, the editable source, but it is missing{{NORMAL}}"
+        exit 1
+    fi
+    # without Futura, Inkscape quietly draws the text with a substitute font.
+    # grep reads the whole list on purpose: grep -q exits early, and pipefail
+    # then reports fc-list's SIGPIPE as a failure.
+    if command -v fc-list >/dev/null 2>&1; then
+        if ! fc-list | grep -i futura >/dev/null; then
+            echo "{{RED}}logo-svg needs the Futura font, or Inkscape draws the text with a substitute{{NORMAL}}"
+            exit 1
+        fi
+    else
+        echo "{{YELLOW}}fc-list is not in PATH, so logo-svg cannot check for the Futura font{{NORMAL}}"
+    fi
     inkscape "$src" --export-text-to-path --export-plain-svg --export-filename="$dest"
     xmllint --noout "$dest"
     echo "{{GREEN}}Regenerated $dest from $src{{NORMAL}}"
@@ -109,6 +132,14 @@ logo-png:
     set -euo pipefail
     src="static/logo/fini_logo.svg"
     dest="static/logo/fini_logo.png"
+    hint="try: brew install librsvg imagemagick (macOS)"
+    hint+=" or apt install librsvg2-bin imagemagick (Debian/Ubuntu)"
+    for tool in rsvg-convert magick; do
+        if ! command -v "$tool" >/dev/null 2>&1; then
+            echo "{{RED}}logo-png needs '$tool' but cannot find it in PATH ($hint){{NORMAL}}"
+            exit 1
+        fi
+    done
     rsvg-convert --width 500 --height 500 --keep-aspect-ratio "$src" \
         | magick - -background none -gravity center -extent 500x500 "$dest"
     echo "{{GREEN}}Exported $dest ($(magick identify -format '%wx%h' "$dest")){{NORMAL}}"
