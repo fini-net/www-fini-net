@@ -51,6 +51,9 @@ This is a Hugo-based static website for FINI (Flamingo Internet Navigators) cons
 - Theme uses profile mode with custom branding for FINI
 - Excludes .txt files (legacy TWiki format)
 - Configured for GitHub Pages deployment
+- `go.mod` is managed by Hugo modules, not Go. Theme imports are always marked
+  `// indirect` because the repo has no Go source. This is expected; don't
+  suggest `hugo mod tidy` to "fix" it, because tidy leaves it unchanged.
 
 ### Development Process
 
