@@ -22,7 +22,6 @@ tag = "tags"
 category = "categories"
 
 [params]
-schema.publisherType = "Person"
 description = "FINI: technology consulting services"
 keywords = ["Flamingo Internet Navigators", "Consulting", "FINI"]
 mainSections = ["edgereports"]
