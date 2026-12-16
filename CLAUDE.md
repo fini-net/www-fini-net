@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a Hugo-based static website for FINI (Flamingo Internet Navigators) consulting services. The site is built from converted TWiki content using Hugo with the PaperMod theme and deployed via GitHub Pages.
+This is a Hugo-based static website for FINI (Flamingo Internet Navigators) consulting services. The site is built from converted TWiki content using Hugo with the Blowfish theme and deployed via GitHub Pages.
 
 ## Commands
 
@@ -47,10 +47,13 @@ This is a Hugo-based static website for FINI (Flamingo Internet Navigators) cons
 
 ### Hugo Configuration
 
-- `hugo.toml` - Main Hugo configuration with PaperMod theme
-- Theme uses profile mode with custom branding for FINI
+- `hugo.toml` - Main Hugo configuration, Blowfish theme imported as a Hugo module
+- Homepage uses Blowfish's `landing` layout; FINI colors live in `assets/css/schemes/fini.css`
 - Excludes .txt files (legacy TWiki format)
 - Configured for GitHub Pages deployment
+- `go.mod` is managed by Hugo modules, not Go. Theme imports are always marked
+  `// indirect` because the repo has no Go source. This is expected; don't
+  suggest `hugo mod tidy` to "fix" it, because tidy leaves it unchanged.
 
 ### Development Process
 

@@ -4,58 +4,83 @@ baseURL = '/'
 #uglyURLs = true
 #relativeURLs = true
 locale = 'en-us'
+defaultContentLanguage = 'en'
 title = "FINI.net Consultants"
+enableRobotsTXT = true
+enableEmoji = true
+summaryLength = 0
 
 [[module.imports]]
-path = "github.com/adityatelange/hugo-PaperMod"
+path = "github.com/nunocoracao/blowfish/v3"
+
+[outputs]
+# JSON feeds the Blowfish search index
+home = ["HTML", "RSS", "JSON"]
+
+[taxonomies]
+tag = "tags"
+category = "categories"
 
 [params]
-#body_classes = "avenir bg-near-white"
-schema.publisherType = "Person"
-ShowReadingTime = true
-ShowShareButtons = true
-# it would be nice to add bluesky to this list
-ShareButtons = ["linkedin","reddit","facebook","whatsapp","telegram","ycombinator"]
-ShowBreadCrumbs = true
-ShowWordCount = true
-#ShowCodeCopyButtons = true
-UseHugoToc = true
-comments = false
-author = "Christopher Hicks"
+description = "FINI: technology consulting services"
 keywords = ["Flamingo Internet Navigators", "Consulting", "FINI"]
+mainSections = ["edgereports"]
 
-[params.assets]
-# favicon = ""
-theme_color = "#3737c8"
+# custom scheme lives in assets/css/schemes/fini.css
+colorScheme = "fini"
+defaultAppearance = "light"
+autoSwitchAppearance = true
+enableSearch = true
+enableCodeCopy = true
+logo = "img/fini_logo.svg"
+disableTextInHeader = false
 
-[params.profileMode]
-enabled = true
-title = "FINI.net"
-subtitle = "technology consulting services"
-imageUrl = "/servers-2010-08-03_18.37.59.jpg"
-imageTitle = "Servers that chicks was working on in 2010."
-imageWidth = 716
-imageHeight = 724
+[params.author]
+name = "Christopher Hicks"
+headline = "FINI"
+links = [
+  { github = "https://github.com/fini-net" },
+  { linkedin = "https://www.linkedin.com/company/flamingo-internet-navigators/" },
+  { youtube = "https://www.youtube.com/@ChristopherHicksFINI" },
+  { stack-overflow = "https://serverfault.com/users/205542/chicks" },
+]
 
-[[params.profileMode.buttons]]
-name = "Our Services"
-url = "/FiniServices"
+[params.header]
+layout = "fixed-fill-blur"
 
-[[params.profileMode.buttons]]
-name = "New Clients"
-url = "https://docs.google.com/forms/d/e/1FAIpQLSdwOgvaqUax1uGf89m79s7hFK90JK81jqZ8wAYhQGcg9thHmA/viewform?usp=header"
+[params.footer]
+showMenu = true
+showCopyright = true
+showThemeAttribution = true
+showAppearanceSwitcher = true
+showScrollToTop = true
 
-[[params.profileMode.buttons]]
-name = "Blog"
-url = "/EdgeReports"
+[params.homepage]
+layout = "landing"
+showRecent = true
+showRecentItems = 3
+showMoreLink = true
+showMoreLinkDest = "/EdgeReports/"
+cardView = true
 
-[[params.profileMode.buttons]]
-name = "Feedback"
-url = "https://docs.google.com/forms/d/e/1FAIpQLSe0kmh8-z6qh6Ajw3SFjyDTaxJS7jJ1h5IXg_QlJFYTBgOIxg/viewform?usp=header"
+[params.article]
+showDate = true
+showAuthor = true
+showBreadcrumbs = true
+showReadingTime = true
+showWordCount = true
+showHeadingAnchors = true
+showPagination = true
+showTableOfContents = false
+showTaxonomies = false
+sharingLinks = ["linkedin", "bluesky", "reddit", "facebook", "whatsapp", "telegram", "email"]
 
-[[params.profileMode.buttons]]
-name = "Service Status"
-url = "https://status.fini.net"
+[params.list]
+showBreadcrumbs = true
+showSummary = true
+showCards = true
+groupByYear = false
+cardView = true
 
 [[menu.main]]
 identifier = "services"
@@ -93,18 +118,12 @@ name = "Status"
 url = "https://status.fini.net"
 weight = 90
 
-[[params.socialIcons]]
-name = "github"
-url = "https://github.com/fini-net"
+[[menu.footer]]
+name = "Terms & Conditions"
+url = "/TermsAndConditions"
+weight = 10
 
-[[params.socialIcons]]
-name = "linkedin"
-url = "https://www.linkedin.com/company/flamingo-internet-navigators/"
-
-[[params.socialIcons]]
-name = "youtube"
-url = "https://www.youtube.com/@ChristopherHicksFINI"
-
-[[params.socialIcons]]
-name = "serverfault"
-url = "https://serverfault.com/users/205542/chicks"
+[[menu.footer]]
+name = "Status"
+url = "https://status.fini.net"
+weight = 20

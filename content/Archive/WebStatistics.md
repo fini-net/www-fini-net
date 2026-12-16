@@ -44,7 +44,7 @@ cover.hidden = true
 ***Notes:***
 
 - This topic is updated by the statistics script. (You can also
-  [force](%SCRIPTURLPATH{"statistics"}%/%WEB%) an update)
+  force an update)
 - `TWIKIWEB`.[TWikiDocumentation](TWikiDocumentation "wikilink")
   tells you how to enable the automatic updates of the statistics.
 - Suggestion: You could archive this topic once a year and delete the

@@ -2,4 +2,4 @@ module github.com/fini-net/www-fini-net
 
 go 1.23.3
 
-require github.com/adityatelange/hugo-PaperMod v0.0.0-20261025062351-118119693d8b // indirect
+require github.com/nunocoracao/blowfish/v3 v3.12.0 // indirect

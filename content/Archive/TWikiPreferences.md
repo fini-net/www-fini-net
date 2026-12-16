@@ -99,7 +99,7 @@ the settings you actually change.
 
 --------------------
 
-- Users or groups allowed to [create new webs](%TWIKIWEB%.ManagingWebs):
+- Users or groups allowed to create new webs:
   (ex:
   MAINWEB.[TWikiAdminGroup](TWikiAdminGroup "wikilink"))
 - Set ALLOWWEBMANAGE =
