@@ -223,7 +223,6 @@ obligation to pay for any rendered services.
 
 ### 3.00 Cancellation and Termination
 
-
 <!-- TODO: API usageb -->
 3.01 To cancel your account, you must contact FINI support via email or
 postal mail. Cancellation requests must include the account's login
@@ -389,7 +388,7 @@ control of the party.
 
 ### 5.00 Acceptable Use Guidelines
 
-5.01 ***Use of Services*** \<A name="useserv"\>\</a\>
+5.01 ***Use of Services***
 
 5.01.1 The account holder agrees to use FINI's services only for lawful
 purposes, in compliance with all applicable laws, and in accordance with
@@ -406,7 +405,7 @@ account, with or without the knowledge of consent of the account holder.
 may be downloaded or uploaded using FINI services. Account holders may
 also redistribute materials in the public domain. The account holder
 assumes all risk regarding the determination of whether the material is
-in the public domain. \<a name="usemat2"\>\</a\>
+in the public domain.
 
 5.02.2 The account holder is prohibited from storing, distributing or
 transmitting any unlawful material through FINI services. Examples of
@@ -417,7 +416,7 @@ holder may not post, upload or otherwise distribute copyrighted material
 on FINI's servers without the consent of the copyright holder. The
 storage, distribution, or transmission of unlawful materials could
 subject the account holder to criminal as well as civil liability, in
-addition to account termination. \<A name="usemat3"\>\</a\>
+addition to account termination.
 
 5.02.3 The account holder may not store or distribute certain other
 types of material on FINI's servers. Examples of prohibited material
@@ -488,7 +487,7 @@ pages owned by the account.
 5.06.2 FINI will investigate complaints regarding inappropriate material
 on Web pages hosted on FINI servers and may, in its sole discretion,
 require that the material be removed or take action as outlined in
-[5.01.1](#useserv) above. Criteria for determining
+[5.01.1](#500-acceptable-use-guidelines) above. Criteria for determining
 whether a page is appropriate include, but are not limited to, the
 system resources consumed by the page and applicable laws.
 
@@ -503,9 +502,9 @@ service features list located on the FINI web site at
 5.07.1 FINI will investigate complaints regarding email and may, in its
 sole discretion, take action based on the rules below. If an email
 message is found to violate one of the policies below, or to contain
-unlawful material, as described in [5.02.2](#usemat2) and
-[5.02.3](#usemat3) above, FINI may take action as outlined in
-[5.01.1](#useserv) above.
+unlawful material, as described in [5.02.2](#502-use-of-material) and
+[5.02.3](#502-use-of-material) above, FINI may take action as outlined in
+[5.01.1](#500-acceptable-use-guidelines) above.
 
 5.07.2 FINI account holders may not send email to any user who does not
 wish to receive it. FINI recognizes that email is an informal medium;
