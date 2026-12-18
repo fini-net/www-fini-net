@@ -60,7 +60,7 @@ layout = "landing"
 showRecent = true
 showRecentItems = 3
 showMoreLink = true
-showMoreLinkDest = "/EdgeReports/"
+showMoreLinkDest = "edgereports/"
 cardView = true
 
 [params.article]
