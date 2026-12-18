@@ -10,6 +10,11 @@ enableRobotsTXT = true
 enableEmoji = true
 summaryLength = 0
 
+# Hugo defaults to proxy = 'direct', which git-fetches the whole Blowfish repo;
+# the Go module proxy serves one small zip and falls back to git if it's down
+[module]
+proxy = "https://proxy.golang.org,direct"
+
 [[module.imports]]
 path = "github.com/nunocoracao/blowfish/v3"
 
