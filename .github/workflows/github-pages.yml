@@ -4,6 +4,19 @@ on:
   push:
     branches:
       - 'main'
+    # only rebuild when something that feeds the Hugo build changes;
+    # add new input dirs (data/, i18n/, config/) here if they appear
+    paths:
+      - 'hugo.toml'
+      - 'content/**'
+      - 'assets/**'
+      - 'layouts/**'
+      - 'static/**'
+      - 'go.mod'
+      - 'go.sum'
+      - '.github/workflows/github-pages.yml'
+  # manual escape hatch in case the paths filter skips something
+  workflow_dispatch:
 
 # global permissions
 permissions: {}
