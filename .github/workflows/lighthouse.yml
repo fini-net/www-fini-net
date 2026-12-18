@@ -116,9 +116,9 @@ jobs:
 
       - name: Audit http://127.0.0.1:8080${{ matrix.path }} with Lighthouse
         if: steps.guard.outputs.public_dir == 'present'
-        # Pinned to the commit the v13 tag points at; third-party actions
+        # Pinned to the commit the 13.8.0 tag points at; third-party actions
         # should not be trusted on a mutable floating tag.
-        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # v13
+        uses: treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1 # 13.8.0
         with:
           # The URL to audit comes from the matrix (prefixed with the
           # static server origin); lighthouserc.json supplies
