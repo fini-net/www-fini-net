@@ -1,5 +1,5 @@
 +++
-title = 'Current Terms and Conditions'
+title = 'FINI Terms and Conditions 5 (2025)'
 date = 2025-10-08
 draft = false
 description = 'Terms and Conditions v5 (2025)'
@@ -117,7 +117,7 @@ offer.
 1.09b **[OpenSRS](OpenSRS "wikilink")**: When requesting FINI to
 transfer or register your domain you are also obligated to comply with
 TUCOWS, Inc.'s
-[registration agreement](TucowsDomainsMasterDomainRegistrationAgreeement.md).
+[registration agreement](../TucowsDomainsMasterDomainRegistrationAgreeement.md).
 
 1.10 FINI reserves the right to obtain, lease and utilize the products
 and services of third party vendors in order to maintain services to
@@ -224,7 +224,7 @@ obligation to pay for any rendered services.
 ### 3.00 Cancellation and Termination
 
 
-# TODO: API usageb
+<!-- TODO: API usageb -->
 3.01 To cancel your account, you must contact FINI support via email or
 postal mail. Cancellation requests must include the account's login
 name, and your name, address and phone number and other identifying
@@ -544,7 +544,7 @@ prosecution as well as account termination.
 downloads to our servers.  We recommend using asynchronous methods
 such as a `git` repo for static web serving
 
-# TODO: API usage?
+<!-- TODO: API usage? -->
 
 ### 6.00 Miscellaneous
 
