@@ -1,5 +1,6 @@
 # www-fini-net
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/fini-net/www-fini-net/badge)](https://scorecard.dev/viewer/?uri=github.com/fini-net/www-fini-net)
 ![GitHub Issues](https://img.shields.io/github/issues/fini-net/www-fini-net)
 ![GitHub Pull Requests](https://img.shields.io/github/issues-pr/fini-net/www-fini-net)
 ![GitHub License](https://img.shields.io/github/license/fini-net/www-fini-net)
