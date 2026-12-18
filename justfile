@@ -15,6 +15,18 @@ import? '.just/hooks.just'
 local_list:
     just --list
 
+# run Lighthouse locally against the committed public/ (needs: npm install -g @lhci/cli)
+[group('Local')]
+lighthouse:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! command -v lhci >/dev/null 2>&1; then
+        echo "{{RED}}lighthouse needs 'lhci' but cannot find it in PATH (try: npm install -g @lhci/cli){{NORMAL}}"
+        exit 1
+    fi
+    lhci collect --static-dist-dir=./public --numberOfRuns=3
+    lhci assert --config=./lighthouserc.json
+
 # convert header from twiki to hugo and turn HTML anchors into Markdown
 [no-cd]
 [group('Hugo_Convert')]
