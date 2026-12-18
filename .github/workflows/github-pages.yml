@@ -17,8 +17,24 @@ jobs:
       - name: Check out
         uses: actions/checkout@v7
 
-#      - name: Generate your content
-#        run: echo "Optional placeholder. Put your project's static website generator command here."
+      # Hugo modules need Go to fetch the Blowfish theme
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Set up Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.168.0'
+          extended: true
+
+      # build here instead of trusting the committed public/ directory,
+      # and point baseURL at the /www-fini-net/ subpath GitHub Pages serves
+      - name: Build site
+        env:
+          TZ: America/Los_Angeles
+        run: hugo --minify --cleanDestinationDir --baseURL "https://fini-net.github.io/www-fini-net/"
 
       - name: Publish current workdir (which contains generated content) to GitHub Pages
         uses: rayluo/github-pages-overwriter@v1.3

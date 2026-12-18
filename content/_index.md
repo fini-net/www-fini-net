@@ -6,7 +6,7 @@ heroImage = 'img/servers-2010.jpg'
 
 [[heroButtons]]
 label = 'Our Services'
-url = '/FiniServices/'
+url = 'finiservices/'
 
 [[heroButtons]]
 label = 'New Clients'
@@ -14,7 +14,7 @@ url = 'https://docs.google.com/forms/d/e/1FAIpQLSdwOgvaqUax1uGf89m79s7hFK90JK81j
 
 [[heroButtons]]
 label = 'Blog'
-url = '/EdgeReports/'
+url = 'edgereports/'
 style = 'outline'
 
 [[heroButtons]]
