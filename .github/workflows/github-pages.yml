@@ -19,12 +19,12 @@ jobs:
 
       # Hugo modules need Go to fetch the Blowfish theme
       - name: Set up Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
 
       - name: Set up Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           hugo-version: '0.168.0'
           extended: true
@@ -37,7 +37,7 @@ jobs:
         run: hugo --minify --cleanDestinationDir --baseURL "https://fini-net.github.io/www-fini-net/"
 
       - name: Publish current workdir (which contains generated content) to GitHub Pages
-        uses: rayluo/github-pages-overwriter@v1.3
+        uses: rayluo/github-pages-overwriter@c394294cfbfd3f239625a54b6c2b36e6a47bbfee # v1.3
 
         with:
           # You can use whatever directory your project uses,
