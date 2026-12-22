@@ -45,7 +45,10 @@ just verify-release v1.0.0
 The recipe needs `cosign`, `slsa-verifier`, `curl` and `gh` (`brew install
 cosign slsa-verifier gh`). It checks the signature, the SLSA provenance, the
 GitHub attestations for all three attested files and the bundle hash, and it
-fails if any of them is missing or does not match.
+fails if any of them is missing or does not match. The release workflow
+uploads the assets after the tag is pushed, so for the first few minutes after
+`just release` the recipe fails with a download error. Retry once the Release
+workflow has finished.
 
 ### Verify by hand
 

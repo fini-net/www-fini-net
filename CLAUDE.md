@@ -77,6 +77,10 @@ This is a Hugo-based static website for FINI (Flamingo Internet Navigators) cons
 - **SLSA generator version**: `release.yml` calls `slsa-framework/slsa-github-generator`
   by tag (`v2.1.0`), not by commit SHA, because a SHA pin breaks it. Renovate
   cannot bump it, so check upstream for a new release by hand
+- **Keep the builds identical**: `release.yml` builds the bundle with the same
+  Hugo version and command as `github-pages.yml`. Renovate bumps both version
+  pins in one pull request, but a hand edit to one needs the same edit to the
+  other, or the bundle stops matching what Pages deploys
 
 ### Key Files
 
