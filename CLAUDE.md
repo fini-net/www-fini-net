@@ -62,6 +62,26 @@ This is a Hugo-based static website for FINI (Flamingo Internet Navigators) cons
 3. GitHub Actions run markdownlint, actionlint, and Checkov security scans
 4. Site deploys automatically to GitHub Pages on merge to main
 
+### Releases
+
+- **Create release**: `just release v1.0.0` - Creates a GitHub release with
+  auto-generated notes; the tag push triggers
+  [`.github/workflows/release.yml`](.github/workflows/release.yml), which
+  builds the site with the same Hugo command as the Pages deploy, bundles the
+  output, signs the bundle with cosign (keyless, via GitHub OIDC), and attaches
+  the bundle, checksums, SBOM, and SLSA provenance to the release
+- **Verify release**: `just verify-release [v1.0.0]` - Verifies a release's
+  cosign signature, SLSA provenance, GitHub attestations, and checksums
+  (defaults to latest tag; see [SECURITY.md](.github/SECURITY.md) for manual
+  verification steps)
+- **SLSA generator version**: `release.yml` calls `slsa-framework/slsa-github-generator`
+  by tag (`v2.1.0`), not by commit SHA, because a SHA pin breaks it. Renovate
+  cannot bump it, so check upstream for a new release by hand
+- **Keep the builds identical**: `release.yml` builds the bundle with the same
+  Hugo version and command as `github-pages.yml`. Renovate bumps both version
+  pins in one pull request, but a hand edit to one needs the same edit to the
+  other, or the bundle stops matching what Pages deploys
+
 ### Key Files
 
 - `justfile` - Local commands that import from www-chicks-net
