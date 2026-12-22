@@ -43,16 +43,16 @@ just verify-release v1.0.0
 ```
 
 The recipe needs `cosign`, `slsa-verifier`, `curl` and `gh` (`brew install
-cosign slsa-verifier gh`). It checks the signature, the SLSA provenance, both
-GitHub attestations and the bundle hash, and it fails if any of them is
-missing or does not match.
+cosign slsa-verifier gh`). It checks the signature, the SLSA provenance, the
+GitHub attestations for all three attested files and the bundle hash, and it
+fails if any of them is missing or does not match.
 
 ### Verify by hand
 
 Replace `v1.0.0` with the tag you want to verify. The `-f` makes curl fail on
 HTTP errors instead of saving a 404 page as the asset.
 
-#### The asset signature with cosign
+#### Verify the asset signature with cosign
 
 ```bash
 TAG="v1.0.0"
@@ -68,7 +68,7 @@ cosign verify-blob \
   "${BUNDLE}"
 ```
 
-#### The SLSA build provenance
+#### Verify SLSA build provenance
 
 ```bash
 curl -fLO "${BASE}/multiple.intoto.jsonl"
@@ -80,10 +80,11 @@ slsa-verifier verify-artifact \
   "${BUNDLE}"
 ```
 
-#### The GitHub-native attestation
+#### Verify the GitHub-native attestation
 
 ```bash
 curl -fLO "${BASE}/checksums.txt"
+curl -fLO "${BASE}/${BUNDLE}.sbom.json"
 
 # --signer-workflow pins the attestation to the release workflow,
 # --source-ref pins it to this tag, and --deny-self-hosted-runners
@@ -95,8 +96,15 @@ gh attestation verify "${BUNDLE}" \
   --source-ref "refs/tags/${TAG}" \
   --deny-self-hosted-runners
 
-# checksums.txt is itself an attestation subject, so it verifies too.
+# checksums.txt and the SBOM are attestation subjects too, so they
+# verify the same way.
 gh attestation verify checksums.txt \
+  --repo fini-net/www-fini-net \
+  --signer-workflow fini-net/www-fini-net/.github/workflows/release.yml \
+  --source-ref "refs/tags/${TAG}" \
+  --deny-self-hosted-runners
+
+gh attestation verify "${BUNDLE}.sbom.json" \
   --repo fini-net/www-fini-net \
   --signer-workflow fini-net/www-fini-net/.github/workflows/release.yml \
   --source-ref "refs/tags/${TAG}" \
@@ -116,10 +124,11 @@ fixed in 2.97.0) and as an unchecked prefix, and `--source-ref` case-insensitive
 above is only as strong as the `gh` running it. `just verify-release` enforces
 the same floors.
 
-The SBOM is an attestation subject too but is deliberately not verified
-directly here: its digest is pinned by the attested `checksums.txt`. To check
-it against that file, run `shasum -a 256 --check checksums.txt` (macOS) or
-`sha256sum -c checksums.txt` (Linux).
+`checksums.txt` lists only the bundle, and the SLSA provenance covers only the
+bundle and `checksums.txt`, so the GitHub-native attestation is the SBOM's only
+integrity check. To check the bundle against the checksums file, run
+`shasum -a 256 --check checksums.txt` (macOS) or `sha256sum -c checksums.txt`
+(Linux).
 
 ## Known issues
 

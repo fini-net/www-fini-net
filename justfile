@@ -209,7 +209,7 @@ verify-release TAG=`gh release view --repo fini-net/www-fini-net --json tagName 
     # Use --fail so curl exits non-zero on 4xx/5xx (e.g. 404) instead of
     # silently saving the GitHub "Not Found" error page, which later makes
     # cosign choke with "invalid character 'N' looking for beginning of value".
-    for ASSET in "${BUNDLE}" "${BUNDLE}.bundle" "multiple.intoto.jsonl" "checksums.txt"; do
+    for ASSET in "${BUNDLE}" "${BUNDLE}.bundle" "${BUNDLE}.sbom.json" "multiple.intoto.jsonl" "checksums.txt"; do
         if ! curl --fail --location --output "${ASSET}" "${BASE}/${ASSET}"; then
             echo "{{RED}}Error: failed to download ${BASE}/${ASSET} (HTTP error).{{NORMAL}}"
             echo "{{RED}}       Release ${TAG} may have no signed assets attached.{{NORMAL}}"
@@ -250,12 +250,18 @@ verify-release TAG=`gh release view --repo fini-net/www-fini-net --json tagName 
         --source-ref "refs/tags/${TAG}" \
         --deny-self-hosted-runners
     # checksums.txt is itself an attestation subject; verifying it directly
-    # means the file that pins the bundle and SBOM digests is independently
-    # attested (the SLSA steps verify the same subjects separately). The
-    # SBOM is a subject too but is deliberately not verified here - its
-    # digest is pinned by the attested checksums.txt and the recipe never
-    # downloads it.
+    # means the file that pins the bundle digest is independently attested
+    # (the SLSA step below verifies it as a subject separately).
     GH_FORCE_TTY=1 gh attestation verify checksums.txt \
+        --repo "${REPO}" \
+        --signer-workflow "${REPO}/.github/workflows/release.yml" \
+        --source-ref "refs/tags/${TAG}" \
+        --deny-self-hosted-runners
+    # checksums.txt lists only the bundle, and the SLSA provenance covers
+    # only the bundle and checksums.txt, so the GitHub-native attestation
+    # is the SBOM's only integrity check. It is a subject there, so verify
+    # it directly.
+    GH_FORCE_TTY=1 gh attestation verify "${BUNDLE}.sbom.json" \
         --repo "${REPO}" \
         --signer-workflow "${REPO}/.github/workflows/release.yml" \
         --source-ref "refs/tags/${TAG}" \
