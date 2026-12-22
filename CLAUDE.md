@@ -74,7 +74,9 @@ This is a Hugo-based static website for FINI (Flamingo Internet Navigators) cons
   cosign signature, SLSA provenance, GitHub attestations, and checksums
   (defaults to latest tag; see [SECURITY.md](.github/SECURITY.md) for manual
   verification steps)
-- **SLSA generator version**: `release.yml` calls `slsa-framework/slsa-github-generator` by tag (`v2.1.0`), not by commit SHA, because a SHA pin breaks it. Renovate cannot bump it, so check upstream for a new release by hand
+- **SLSA generator version**: `release.yml` calls `slsa-framework/slsa-github-generator`
+  by tag (`v2.1.0`), not by commit SHA, because a SHA pin breaks it. Renovate
+  cannot bump it, so check upstream for a new release by hand
 
 ### Key Files
 
