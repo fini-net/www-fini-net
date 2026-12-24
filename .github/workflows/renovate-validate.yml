@@ -33,6 +33,6 @@ jobs:
           persist-credentials: false
 
       - name: Validate renovate.json
-        uses: docker://ghcr.io/renovatebot/renovate:45.47.4@sha256:2c346867e687d7fc65eb6bb26460083c2cbea736202d29042770c612db857d7b
+        uses: docker://ghcr.io/renovatebot/renovate:45.50.0@sha256:6ffb72c152b7545dc6f50d80ee2fcdf0198fe41da487114097ffffe5e4bb8c07
         with:
           args: renovate-config-validator .github/renovate.json
